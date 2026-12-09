@@ -1,0 +1,135 @@
+%!TEX TS-program = xelatex
+%!TEX encoding = UTF-8 Unicode
+\documentclass[9pt]{article}
+\usepackage[margin=0.75in]{geometry}             
+\geometry{letterpaper} 
+\usepackage{hyperref}
+
+
+%PACKAGES             
+\usepackage{graphicx,pifont, tabularx, multirow, amssymb,fontspec,xltxtra, xunicode, array, color, url, framed, fancyhdr, multicol, enumitem, amsmath,latexsym, hhline}
+\usepackage[table]{xcolor}
+
+%SHADED BOX RULES
+\renewenvironment{shaded}{%
+  \def\FrameCommand{\fboxsep=\FrameSep \colorbox{shadecolor}}%
+  \MakeFramed{\advance\hsize-\width \FrameRestore\FrameRestore}}%
+ {\endMakeFramed}
+\definecolor{shadecolor}{gray}{0.85}
+
+%FONT RULES
+\defaultfontfeatures{Mapping=tex-text}
+\setromanfont[Mapping=tex-text]{Gentium Book Basic} %Minion Pro
+\setsansfont[Scale=MatchLowercase,Mapping=tex-text]{Gentium Book Basic} %Raleway
+\setmonofont[Scale=MatchLowercase]{Gentium Book Basic}
+
+%FONT PREFIXES
+\newfontfamily{\AAA}{MathJax_Typewriter} %Lulo One Bold %Lato Black
+\newfontfamily{\BB}{MathJax_Typewriter}%Lulo Three Bold %Impact
+\newfontfamily{\CC}{MathJax_Typewriter} %Lulo One
+%\pagestyle{plain}
+
+%PARAGRAPH AND PAGE RULES
+\setlength\parindent{0pt}
+\pagestyle{fancy}
+\setlength{\columnsep}{1.75em}
+
+\newcolumntype{L}[1]{>{\raggedright\let\newline\\\arraybackslash\hspace{0pt}}m{#1}}
+
+%HEADER AND FOOTER RULES
+\lfoot{\AAA{Introduction to Programming in Python}} %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\cfoot{\AAA{University of Redlands}} %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\rfoot{\AAA{\thepage}}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0.5pt}
+\renewcommand{\footnoterule}{}
+
+%COLOR RULES
+\definecolor{light-gray}{gray}{0.95}
+
+% MATH RULES
+\usepackage{bigints,amsmath}
+
+\begin{document}
+%\thispagestyle{empty}
+
+{\centerline
+\noindent{\CC{\textsc{\Large{}}}}\
+\vspace{6pt}
+
+{\AAA{\LARGE{Python - Programming Assignment 3}}}\\ %%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+}
+
+
+\vspace{-12pt}
+\hrulefill
+
+{\AAA{\textsc{\small{Professor}}}:}\
+
+%CHANGE
+{Dr. Joanna Bieri}\
+
+%CHANGE
+{joanna\_bieri@redlands.edu}
+
+\hrulefill
+
+{\bf{Directions:}} You will manage user lists and sending different messages depending on user status and age.
+
+\hrulefill
+
+Specifications:
+\begin{itemize}
+\item A the top of your code you should define lists:
+\begin{itemize}
+\item A list of names representing current people on your list
+\item A list of names representing people wanting to be added to your list. (please have a few people asking to add who are already on your list. 
+\item Two lists with ages for each of these people: For example:
+\begin{verbatim}
+current_names = [`Joanna','Ross','Stefanie']
+new_names = [`Joanna','Bella','Kristin']
+current_ages=[44,44,75]
+new_ages=[44,18,40]
+\end{verbatim}
+\end{itemize}
+\item Write a FOR loop that goes through each of the new names and ages and does the following:
+\begin{itemize}
+\item Checks to see if they are already on the list
+\item If they are already on the list prints a personalized email to them saying their name is already on the list.
+\item If they are not already on the list does the following:
+\begin{itemize}
+\item Checks their age.
+\item If they are over the age of 21 or equal to 21, adds their name to the current\_names, adds their age to the \\ current\_ages, and prints a personalized email saying they have been added to the list
+\item If they are under the age of 21, prints a personalized email saying you are not old enough to join our list.
+\end{itemize}
+\item The messages should be nicely formatted so that it does not run off the screen. It should have correct spacing, capitalization, and grammar. Save these emails to another list.
+\end{itemize}
+\item Your code should be a .py file
+\item Your code should run without errors
+\item Your code should use good python style - cleaned up, commented, etc.
+\item Your code should be submitted on time.
+\end{itemize}
+
+
+\hrulefill
+
+How can I know if my code is working? You can use the example I gave above:
+\begin{verbatim}
+current_names = [`Joanna','Ross','Bongo']
+new_names = [`Joanna','Bella','Kristin']
+current_ages=[44,44,15]
+new_ages=[44,18,40]
+\end{verbatim}
+
+The output should:
+\begin{itemize}
+\item Print a message to Joanna saying she is already on the list.
+\item Print a message to Bella saying she is too young to join the list.
+\item Print a message to Kristin saying welcome to the list.
+\end{itemize}
+
+At the end of the program current\_names = [`Joanna','Ross','Stefanie','Kristin'] and current\_ages=[44,44,75,40]
+
+
+\end{document}

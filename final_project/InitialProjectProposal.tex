@@ -1,0 +1,153 @@
+%!TEX TS-program = xelatex
+%!TEX encoding = UTF-8 Unicode
+\documentclass[9pt]{article}
+\usepackage[margin=0.75in]{geometry}             
+\geometry{letterpaper} 
+\usepackage{hyperref}
+
+
+%PACKAGES             
+\usepackage{graphicx,pifont, tabularx, multirow, amssymb,fontspec,xltxtra, xunicode, array, color, url, framed, fancyhdr, multicol, enumitem, amsmath,latexsym, hhline}
+\usepackage[table]{xcolor}
+
+%SHADED BOX RULES
+\renewenvironment{shaded}{%
+  \def\FrameCommand{\fboxsep=\FrameSep \colorbox{shadecolor}}%
+  \MakeFramed{\advance\hsize-\width \FrameRestore\FrameRestore}}%
+ {\endMakeFramed}
+\definecolor{shadecolor}{gray}{0.85}
+
+%FONT RULES
+\defaultfontfeatures{Mapping=tex-text}
+\setromanfont[Mapping=tex-text]{Gentium Book Basic} %Minion Pro
+\setsansfont[Scale=MatchLowercase,Mapping=tex-text]{Gentium Book Basic} %Raleway
+\setmonofont[Scale=MatchLowercase]{Gentium Book Basic}
+
+%FONT PREFIXES
+\newfontfamily{\AAA}{MathJax_Typewriter} %Lulo One Bold %Lato Black
+\newfontfamily{\BB}{MathJax_Typewriter}%Lulo Three Bold %Impact
+\newfontfamily{\CC}{MathJax_Typewriter} %Lulo One
+%\pagestyle{plain}
+
+%PARAGRAPH AND PAGE RULES
+\setlength\parindent{0pt}
+\pagestyle{fancy}
+\setlength{\columnsep}{1.75em}
+
+\newcolumntype{L}[1]{>{\raggedright\let\newline\\\arraybackslash\hspace{0pt}}m{#1}}
+
+%HEADER AND FOOTER RULES
+\lfoot{\AAA{Introduction to Programming in Python}} %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\cfoot{\AAA{University of Redlands}} %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\rfoot{\AAA{\thepage}}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0.5pt}
+\renewcommand{\footnoterule}{}
+
+%COLOR RULES
+\definecolor{light-gray}{gray}{0.95}
+
+% MATH RULES
+\usepackage{bigints,amsmath}
+
+\begin{document}
+%\thispagestyle{empty}
+
+{\centerline
+\noindent{\CC{\textsc{\Large{}}}}\
+\vspace{6pt}
+
+{\AAA{\LARGE{Python - Initial Project Proposal }}}\\ %%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+}
+
+
+\vspace{-12pt}
+\hrulefill
+
+{\AAA{\textsc{\small{Professor}}}:}\
+
+%CHANGE
+{Dr. Joanna Bieri}\
+
+%CHANGE
+{joanna\_bieri@redlands.edu}
+
+\hrulefill
+
+Your initial project proposal should do the following:
+\begin{enumerate}
+\item It should be a typed document submitted on Canvas (1 page)
+\item It should have a short reflection on your current understanding of the the material, number of absences, and grade in the class. Do a quick grade check! 
+\item Describe at least one idea you have for what problem you would like to solve. Talk about how you plan to solve the problem at the level you choose.
+\end{enumerate}
+
+\hrulefill
+
+\vspace{2em}
+
+Here is the rubric from the syllabus. How are you doing at completing each of the columns.? You could write python code to calculate your current percentage in each area and then project what your final grade will be. \\
+
+For example: If today I have done 8 out of 9 of the practice assignments then I have an about an 88\% in this category. There are 23 possible practice problems listed in canvas so I am on track to earning 20.4 points in this category if I keep up the same level of work. This puts me in the 3.3 or 3.7 row.\\
+
+{\small{
+\begin{tabular}{|m{6em}|m{6em}|m{6em}|m{6.5em}|m{12em}|m{6em}|m{6em}|}
+\hline
+Grade & 	Practice Problems & 	Programming Assignments  & 	Exams (sum of points)  & 	Attendance	& 			Final Project & 	Total Points\\ \hline
+4.0 & 		22 & 					22  & 						35   &  		missed 2 or less = 10  & 			18	 & 				107 			\\ \hline
+3.7 & 		22 & 					20  & 						33   &  		missed 2 or less = 10  & 			16	 & 				101 			\\ \hline
+3.3 & 		20 & 					20  & 						33   &  		missed 4 or less  = 8  & 			14	 & 				95 				\\ \hline
+3.0 & 		20 & 					18  & 						30   &  		missed 4 or less = 8   & 			14	 & 				90 				\\ \hline
+2.7 & 		20 & 					18  & 						30   &  		missed 6 or less = 4   & 			14	 & 				86 				\\ \hline
+2.3 & 		18 & 					16  & 						30   &  		missed 6 or less = 4   & 			12	 & 				80 				\\ \hline
+2.0 & 		16 & 					16  & 						28   & 		missed 8 or less = 2   & 			12	 & 				74 				\\ \hline
+1.7 and below & less than 16 & 		less than 16 & 				less than 28 & 	missed more than 8 = 0 & 			less than 12 &		less than 74 \\ \hline
+\hline
+\end{tabular}
+}}
+
+
+\hrulefill
+
+
+Final Project Info: 
+
+Your project will solve a problem from an area of your own interest. This could be code that might help you on homework assignments, code that analyzes some data, or even code that helps you with something from your life. You are welcome to be creative (eg. build a small video game - the problem is ``I am bored''). Projects can be completed at a variety of levels:
+\begin{itemize}\itemsep0em
+\item[P1] A level 1 project earning 12 - 14 points will meet all of the following requirements
+\begin{itemize} [leftmargin=0pt]\itemsep0em
+\item[-] Clearly define the problem being solved; explain it's importance and any background.
+\item[-] Accepts at least one user input.
+\item[-] Prints or Saves an output (the solution) that includes either a graphical or tabular component.
+\item[-] Contains appropriate commenting and uses good Python Style (as defined in class).
+\item[-] Completes a non-trivial calculation (using loops and/or conditionals).
+\item[-] Is unique and related to an area of your interest
+\item[**] A level 1 project should be doable in the last week of classes. It should take about 10 hours to complete.
+\end{itemize}
+\item[P2 ] A level 2 project earning 14 - 16 points will meet all of the level 1 requirements plus
+\begin{itemize}[leftmargin=0pt]\itemsep0em
+\item[-] Contains more advanced user interactions - accepts multiple inputs or imports multiple files as appropriate.
+\item[-] Contains saves a report of the final data in both tabular and graphical form as appropriate.
+\item[-] Uses more advanced looping and conditional statements.
+\item[-] Uses functions and modules to organize the code as appropriate.
+\item[**] A level 2 project should be doable in the last two weeks of class. It should take about 20 hours to complete. 
+\end{itemize}
+\item[P3] A level 3 project earning 18 - 20 points will meet all of the level 2 requirements plus
+\begin{itemize}[leftmargin=0pt]\itemsep0em
+\item[-] Programmer meets with Joanna at least once to brainstorm.
+\item[-] Uses classes to define data types used in the program as appropriate.
+\item[-] Does one of: Advanced data or graphical processing or advanced user interaction GUI or completes advanced testing and algorithm analysis.
+\item[-] Learns something that was not directly covered in class.
+\item[**] A level 3 project must be started well before the end of the semester. It should take 30+ hours to complete. 
+\end{itemize}
+\end{itemize}
+
+\hrulefill
+
+\hrulefill
+
+You can find projects by looking up Python tutorials online - but you would have to put your own spin on the tutorial. Make the code your own! The book also has a fun video game project and a tutorial on creating an app using django.
+
+
+
+\end{document}

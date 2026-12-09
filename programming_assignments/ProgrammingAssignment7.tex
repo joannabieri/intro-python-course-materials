@@ -1,0 +1,144 @@
+%!TEX TS-program = xelatex
+%!TEX encoding = UTF-8 Unicode
+\documentclass[9pt]{article}
+\usepackage[margin=0.75in]{geometry}             
+\geometry{letterpaper} 
+\usepackage{hyperref}
+
+
+%PACKAGES             
+\usepackage{graphicx,pifont, tabularx, multirow, amssymb,fontspec,xltxtra, xunicode, array, color, url, framed, fancyhdr, multicol, enumitem, amsmath,latexsym, hhline}
+\usepackage[table]{xcolor}
+
+%SHADED BOX RULES
+\renewenvironment{shaded}{%
+  \def\FrameCommand{\fboxsep=\FrameSep \colorbox{shadecolor}}%
+  \MakeFramed{\advance\hsize-\width \FrameRestore\FrameRestore}}%
+ {\endMakeFramed}
+\definecolor{shadecolor}{gray}{0.85}
+
+%FONT RULES
+\defaultfontfeatures{Mapping=tex-text}
+\setromanfont[Mapping=tex-text]{Gentium Book Basic} %Minion Pro
+\setsansfont[Scale=MatchLowercase,Mapping=tex-text]{Gentium Book Basic} %Raleway
+\setmonofont[Scale=MatchLowercase]{Gentium Book Basic}
+
+%FONT PREFIXES
+\newfontfamily{\AAA}{MathJax_Typewriter} %Lulo One Bold %Lato Black
+\newfontfamily{\BB}{MathJax_Typewriter}%Lulo Three Bold %Impact
+\newfontfamily{\CC}{MathJax_Typewriter} %Lulo One
+%\pagestyle{plain}
+
+%PARAGRAPH AND PAGE RULES
+\setlength\parindent{0pt}
+\pagestyle{fancy}
+\setlength{\columnsep}{1.75em}
+
+\newcolumntype{L}[1]{>{\raggedright\let\newline\\\arraybackslash\hspace{0pt}}m{#1}}
+
+%HEADER AND FOOTER RULES
+\lfoot{\AAA{Introduction to Programming in Python}} %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\cfoot{\AAA{University of Redlands}} %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\rfoot{\AAA{\thepage}}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0.5pt}
+\renewcommand{\footnoterule}{}
+
+
+%COLOR RULES
+\definecolor{light-gray}{gray}{0.95}
+
+% MATH RULES
+\usepackage{bigints,amsmath}
+
+\begin{document}
+%\thispagestyle{empty}
+
+{\centerline
+\noindent{\CC{\textsc{\Large{}}}}\
+\vspace{6pt}
+
+{\AAA{\LARGE{Python - Programming Assignment 7 }}}\\ %%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+}
+
+
+\vspace{-12pt}
+\hrulefill
+
+{\AAA{\textsc{\small{Professor}}}:}\
+
+%CHANGE
+{Dr. Joanna Bieri}\
+
+%CHANGE
+{joanna\_bieri@redlands.edu}
+
+\hrulefill
+
+{\bf{Directions:}} Write a function that tracks pet feedings. The function should compute different results depending on a mode parameter.
+
+\hrulefill
+
+Specifications:
+\begin{itemize}
+
+\item Write a function called \texttt{feeding\_tracker(feedings, mode)}.
+
+\item The function should accept two parameters.
+\begin{itemize}
+
+\item The first parameter is a dictionary where the \textbf{keys} are pet names and the \textbf{values} are lists of numbers representing how much food (in cups) the pet ate at each feeding.
+
+\item The second parameter is a string that can be one of the following values:  
+\texttt{total}, \texttt{avg}, \texttt{most}, \texttt{least}, or \texttt{none}.  
+The default value should be \texttt{total}.
+
+\begin{itemize}
+
+\item If the parameter is ``total,'' print the \textbf{total food eaten for each pet} and return a dictionary of totals.
+
+\item If it is ``avg,'' print the \textbf{average amount eaten per feeding} for each pet.
+
+\item If it is ``most,'' print the \textbf{largest feeding amount} for each pet.
+
+\item If it is ``least,'' print the \textbf{smallest feeding amount} for each pet.
+
+\item If it is ``none,'' print a message and return the original dictionary unchanged.
+
+\item If it is any other value, print an error message and return the original data.
+
+\end{itemize}
+\end{itemize}
+
+\item EXTRA CHALLENGE: Do \textbf{not} use the built-in Python functions \texttt{sum()}, \texttt{max()}, or \texttt{min()}.  
+Instead write your own helper functions (for example \texttt{my\_max()}, \texttt{my\_min()}) using loops and comparisons.
+
+\item Example for testing:
+
+\begin{verbatim}
+feedings = { 'Bella' : [0.5, 1.0, 0.75, 1.25, 0.5] }
+
+feeding_tracker(feedings,'total')
+
+should print:
+Bella ate a total of 4.0 cups!
+
+and return:
+{'Bella': 4.0}
+
+If we use an invalid mode like:
+
+feeding_tracker(feedings,'banana')
+
+the program should print an error and return:
+{ 'Bella' : [0.5, 1.0, 0.75, 1.25, 0.5] }
+
+Try your program with multiple pets!
+
+\end{verbatim}
+
+\end{itemize}
+
+
+\end{document}

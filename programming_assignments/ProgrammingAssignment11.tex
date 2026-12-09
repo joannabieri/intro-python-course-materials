@@ -1,0 +1,112 @@
+%!TEX TS-program = xelatex
+%!TEX encoding = UTF-8 Unicode
+\documentclass[9pt]{article}
+\usepackage[margin=0.75in]{geometry}             
+\geometry{letterpaper} 
+\usepackage{hyperref}
+
+
+%PACKAGES             
+\usepackage{graphicx,pifont, tabularx, multirow, amssymb,fontspec,xltxtra, xunicode, array, color, url, framed, fancyhdr, multicol, enumitem, amsmath,latexsym, hhline}
+\usepackage[table]{xcolor}
+
+%SHADED BOX RULES
+\renewenvironment{shaded}{%
+  \def\FrameCommand{\fboxsep=\FrameSep \colorbox{shadecolor}}%
+  \MakeFramed{\advance\hsize-\width \FrameRestore\FrameRestore}}%
+ {\endMakeFramed}
+\definecolor{shadecolor}{gray}{0.85}
+
+%FONT RULES
+\defaultfontfeatures{Mapping=tex-text}
+\setromanfont[Mapping=tex-text]{Gentium Book Basic} %Minion Pro
+\setsansfont[Scale=MatchLowercase,Mapping=tex-text]{Gentium Book Basic} %Raleway
+\setmonofont[Scale=MatchLowercase]{Gentium Book Basic}
+
+%FONT PREFIXES
+\newfontfamily{\AAA}{MathJax_Typewriter} %Lulo One Bold %Lato Black
+\newfontfamily{\BB}{MathJax_Typewriter}%Lulo Three Bold %Impact
+\newfontfamily{\CC}{MathJax_Typewriter} %Lulo One
+%\pagestyle{plain}
+
+%PARAGRAPH AND PAGE RULES
+\setlength\parindent{0pt}
+\pagestyle{fancy}
+\setlength{\columnsep}{1.75em}
+
+\newcolumntype{L}[1]{>{\raggedright\let\newline\\\arraybackslash\hspace{0pt}}m{#1}}
+
+%HEADER AND FOOTER RULES
+\lfoot{\AAA{Introduction to Programming in Python}} %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\cfoot{\AAA{University of Redlands}} %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\rfoot{\AAA{\thepage}}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0.5pt}
+\renewcommand{\footnoterule}{}
+
+%COLOR RULES
+\definecolor{light-gray}{gray}{0.95}
+
+% MATH RULES
+\usepackage{bigints,amsmath}
+
+\begin{document}
+%\thispagestyle{empty}
+
+{\centerline
+\noindent{\CC{\textsc{\Large{}}}}\
+\vspace{6pt}
+
+{\AAA{\LARGE{Python - Programming Assignment 11 }}}\\ %%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+}
+
+
+\vspace{-12pt}
+\hrulefill
+
+{\AAA{\textsc{\small{Professor}}}:}\
+
+%CHANGE
+{Dr. Joanna Bieri}\
+
+%CHANGE
+{joanna\_bieri@redlands.edu}
+
+\hrulefill
+
+{\bf{Directions:}} Write an Object Oriented game of Rock, Paper, Scissors
+
+\hrulefill
+
+In the game ROCK, PAPER, SCISSORS each player chooses a hand gesture to show and they ``Throw'' their gesture out at the same time. The rules are simple: PAPER beats (covers) ROCK, SCISSORS beat (cut) PAPER, and ROCK beats (crushes) SCISSORS.
+
+\hrulefill
+
+Specifications:
+
+{\bf{Your code should contain the following and be properly styled:}} Note: If you want to code this a different way, that is okay, but it must include OOP.
+\begin{itemize}
+\item A class called Player
+\begin{itemize}
+\item The player should have the attribute self.name which is provided by the users and the attribute self.choice which is given a default value of None.
+\item The player should three methods:
+\begin{itemize}
+\item throw() - a function to randomly choose one of the three throws: ROCK, PAPER, SCISSORS and save in in self.choice
+\item win() -  a print statement for when the player wins
+\item lose() - a print statement for when the player loses
+\end{itemize}
+\end{itemize}
+\item You will define functions to play the game. Here was my approach: Two Functions
+\begin{itemize}
+\item play\_game() - where the players each make the throw then I check if they tied, if they didn't tie a call the compare function.
+
+\item compare() - where the players different throws are compared in a series of if/elif statements. Once I find one player wins I call player1.win() on them and player2.lose() on the other to print the results
+\end{itemize}
+\item Main code that asks a user to input two different names, instantiates two players (player1 and player2) and then calls play\_game(player1,player2) to make the game run.
+\end{itemize}
+\hrulefill
+
+Advanced Options: You could add more user input, let one player play against the computer. You could allow players to cheat and change their choice with some random probability after ``looking'' at their opponents hand. You could add graphics or sound files that are played only when the local player wins or looses.
+
+\end{document}

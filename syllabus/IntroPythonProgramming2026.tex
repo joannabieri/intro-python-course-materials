@@ -1,0 +1,467 @@
+%!TEX TS-program = xelatex
+%!TEX encoding = UTF-8 Unicode
+
+\documentclass[9pt]{article}
+\usepackage[margin=0.75in, landscape]{geometry}             
+\geometry{letterpaper} 
+\usepackage[final]{pdfpages}
+
+
+%PACKAGES             
+\usepackage{graphicx,pifont, tabularx, multirow, amssymb,fontspec,xltxtra, xunicode, array, color, url, framed, fancyhdr, multicol, enumitem, amsmath,latexsym, hhline}
+\usepackage{xcolor}
+\usepackage{hyperref}
+
+%SHADED BOX RULES
+\renewenvironment{shaded}{%
+  \def\FrameCommand{\fboxsep=\FrameSep \colorbox{shadecolor}}%
+  \MakeFramed{\advance\hsize-\width \FrameRestore\FrameRestore}}%
+ {\endMakeFramed}
+\definecolor{shadecolor}{gray}{0.85}
+
+%FONT RULES
+\defaultfontfeatures{Mapping=tex-text}
+\setromanfont[Mapping=tex-text]{Gentium Book Basic} %Minion Pro
+\setsansfont[Scale=MatchLowercase,Mapping=tex-text]{Gentium Book Basic} %Raleway
+\setmonofont[Scale=MatchLowercase]{Gentium Book Basic}
+
+%FONT PREFIXES
+\newfontfamily{\AAA}{MathJax_Typewriter} %Lulo One Bold %Lato Black
+\newfontfamily{\BB}{MathJax_Typewriter}%Lulo Three Bold %Impact
+\newfontfamily{\CC}{MathJax_Typewriter} %Lulo One
+%\pagestyle{plain}
+
+%PARAGRAPH AND PAGE RULES
+\setlength\parindent{0pt}
+\pagestyle{fancy}
+\setlength{\columnsep}{1.75em}
+
+\newcolumntype{L}[1]{>{\raggedright\let\newline\\\arraybackslash\hspace{0pt}}m{#1}}
+
+%HEADER AND FOOTER RULES
+\lfoot{\BB{GIS and DATA 167}}
+\cfoot{\BB{python.JoannaBieri.com}}
+\rfoot{\BB{\thepage}}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0.5pt}
+\renewcommand{\footnoterule}{}
+
+%COLOR RULES
+\definecolor{light-gray}{gray}{0.95}
+
+\begin{document}
+%\thispagestyle{empty}
+$ $
+
+{
+{\BB{\LARGE{GIS and DATA 167 \\ Introduction to Python Programming}}}\\
+
+}
+
+%%%%%%%%%%%%%%%%%%%%%%%% BASIC INFO
+\vspace{-12pt}
+\hrulefill
+
+\vspace{-12pt}
+
+\begin{multicols}{3}
+{\BB{\large{\small{Professor}}}:}\
+
+%CHANGE
+{Dr. Joanna Bieri}\
+
+%CHANGE
+{joanna\_bieri@redlands.edu}
+
+\columnbreak
+
+{\BB{\large{\small{Class}}}:}\
+
+%CHANGE
+{Spring 2026}\
+
+%CHANGE
+{M,W 6:00-7:20pm}
+
+\columnbreak
+
+{\BB{\large{\small{Office Hours}}}:} \
+
+{See the website.}
+
+\end{multicols}
+
+\vspace{-18pt}
+\hrulefill
+
+
+
+\begin{multicols}{3}
+
+{{\BB{\large{Welcome to Python Programming}}}}\\
+
+\vspace{-12pt}
+
+My goal is to help each and every student learn how to do computer programming in Python and achieve their personal learning goals so that they can use Python in their areas of study. I value a diversity of opinions, learning approaches, cultural backgrounds, abilities, and ideas in my class. Classes, lectures, and group interactions should be a safe learning space where each member of the community feels valued, listened to, and respected. It is the responsibility of each of us to ensure that we are lifting up our peers, breaking free from old biases, reaching across cultural or socioeconomic boundaries, and supporting each other. If at any time in the class you feel that there is something that could be done to improve your learning  or your experience please let me know. I am here to lift you up and help you learn!
+
+{{\BB{\large{About This Course}}}}\\
+
+\vspace{-12pt}
+
+This course is an introduction to structured computer programming in the Python Language. We will learn about computational thinking, algorithmic problem solving and Python programming with a wide range of applications including projects in mathematics, spatial studies, and engineering. The course includes two sessions of class lecture  and an optional open programming lab where we will put on music, relax, and help each other write amazing code! Attendance is expected at all class meetings unless you have notified me ahead of time.
+
+\columnbreak
+
+{\BB{\large{Course Learning Objectives}}}\\
+
+\vspace{-12pt}
+By the end of the semester your work must reflect your ability to
+
+%\vspace{-12pt}
+
+\begin{enumerate}[leftmargin=16pt]
+\itemsep-0.25em 
+\item Use computers and the python programming language to solve problems in the real world or your area of study.
+\item Implement basic concepts from programming: variables, conditional statements, loops, etc.
+\item Understand and use different data types: integers, floats, strings, lists, dictionaries, etc
+\item Write code that accepts input from users and make your code interactive.
+\item Define functions and/or modules that divide your programs into components that can be independently debugged, maintained, and reused.
+\item Write code that handles common errors gracefully and understand how to test your code.
+\item Recognize the basics of data abstraction.
+\item Import and use important python packages such as numpy for mathematical or statistical calculations, matplotlib for graphical explorations, sympy for symbolic logic, and pandas for data exploration. 
+\item Use python packages for simple data visualization and analysis.
+\item Have some fun telling computers to do the hard work for you!
+\end{enumerate}
+ {\it{ What are your goals for the class?}}\\
+ 
+
+
+{{\BB{\large{Technology}}}}
+
+You absolutely need access to a computer that can run Anaconda Python and Jupyter Notebooks/Lab. We will install all the packages you need on the first day of class.  We will use Jupyter Notebooks for initial explorations and in class work but your weekly programming assignments will be submitted as .py scripts. I highly suggest the PyCharm IDE for editing your code, but you are welcome to use the IDE of your choice (Sublime and Eclipse +PyDev are really good options). If all of this sounds like a foreign language - have no fear! It will all be explained in class. 
+
+Daily practice problems, programming assignments, and lectures will be posted on the class website and on github. Practice problems and programming assignments will be submitted on Canvas.\\
+
+
+{{\BB{\large{Required Texts}}}}
+
+\begin{itemize}[leftmargin=12pt]
+\item Python Crash Course, 3rd Edition: A Hands-On, Project-Based Introduction to Programming,  Eric Matthes (978-1718502703) - Cost: \$45\\
+\item Other texts, labs, and articles made available via our course website and Canvas.
+\end{itemize}
+
+
+
+{\AAA{\large{Classwork}}}\\
+
+\vspace{-12pt}
+
+My goal in this class is to support your learning experience, but it is your responsibility to be actively engaged in the course to get the most out of the experience. I do expect to see you in class every day with a positive attitude and a willingness to learn.
+
+\newpage
+
+\vspace{-2pt}
+
+\begin{itemize}[leftmargin=16pt]
+\itemsep0.5em
+
+\item {\textbf{Class Preparation, Attendance, and Lecture Practice Problems}}:
+
+Before you arrive to class you are expected to participate in the preparatory materials. Each day content videos will be posted on the class website covering the basic content for the day's class. You should {\bf{ watch the videos and take notes}}. In addition, practice problems will be posted. You should come to class having tried all of these problems. The practice problems will be in the form of a jupyter notebook, you should come to class with the notebook downloaded and running on your own computer. It should also include your attempts to solve all of the practice problems. If you can't solve a problem write comments about what you have tried or where you are lost.
+
+Practice problems are due before each class and solutions will be provided when you submit your work. It is okay if you got some or all of them wrong or if your code does not work yet. Your goal is to get as far as you can before looking at solutions and coming to class for help. Then after class you can resubmit your final work for grading. You will get full credit as long as you honestly attempted each problem. There will be a total of 23 practice problem sets in this class.
+
+{\bf{During class}} we will work in groups with our peers to make sure we understand all the material. Each class you will have a chance to ask lots of questions and get help on the practice problems. Then we will work on in class challenge problems and do live programming experiments. You are expected to attend class and actively participate. Unexcused absences will negatively impact your grade.
+
+Solutions to the lecture practice problems are available at the beginning of class. You must submit whatever work you have done at the beginning of class to get credit for the lecture practice problems. You can resubmit corrected and completed lecture practice problems at a later date only if you have submitted the initial work on time.
+
+\item {\textbf{Weekly Programming Assignment}}: 
+
+Each week on Friday (starting Friday January 16th) you will submit your weekly Programming Assignment (2 points). Programming assignments are assigned during Monday's class and will take the form of a professional specifications list (aka a problem to solve and a list of things your code should do). These will be graded as pass/fail. Either your code meets all the requirements or it does not. Your code should:
+\begin{itemize}\itemsep0em
+\item Be a .py script (unless otherwise noted)
+\item Run without errors
+\item Represent your own personal work - be unique to you and not written by AI
+\item Correctly solve the problem: have correct inputs and outputs.
+\item Be appropriately commented.
+\item Be correctly named: first\_last\_\#.py
+\item Be handed in on time, on canvas
+\end{itemize}
+
+If your code is VERY close to meeting all requirements, but you missed something small, you will be given feedback and the option to redo the assignment. There will be a total of 11 programming assignments in this class.
+
+Solutions to the weekly programming assignments are available one week after they are due. I cannot accept any late programming assignments after solutions are posted.
+
+\item {\textbf{Attendance}}:
+
+You are expected to attend all classes unless you have an excused absence. Unexcused absences will impact the final grade you can earn in the class. You should come to class ready to collaborate, ask questions, and have fun. You can be excused from class if you email your professor or make arrangements ahead of time. Reasons for an excused absence include illness (this includes mental health!), athletic events, scholarly activities, job interviews, religious holidays, and many more. Please just communicate with your professor!
+
+\item {\textbf{Exams}}:  
+
+We will have two exams each worth 20 points to test your individual knowledge of basic programming ideas. 
+
+Exam 1 on Wednesday 2/11 - will cover all the basics of programming - data types, lists, loops, conditional statements, dictionaries, and arrays.
+Exam 2 on Wednesday 4/1 - will cover all the intermediate topics - input/output, importing data, while loops, functions, and classes.
+
+%Exams will contain 3 parts:
+%\begin{itemize}
+%\item Part 1 - (multiple choice - canvas) - Understand of vocabulary used in class and basic definitions. Have the ability to look a code and understand what it does or outputs. Identify errors in code. \\
+%You must earn an 80\% to pass part 1 (10 points)
+%\item Part 2 - (basic programming) - Construct a piece of working code given an outline (psuedo code) or debug (fix) a piece of given code.\\
+%Graded as pass/fail (5 points)
+%\item Part 3 - (programming) - Construct a piece of working code given only the specifications.\\
+%Graded as pass/fail (5 points)
+%\end{itemize}
+
+\item {\textbf{Projects}}:  
+
+Each student will participate in an individual project for the class that solves a problem from a area of their own interest. This could be code that might help you on homework assignments, code that analyzes some data, or even code that helps you with something from your life. You are welcome to be creative (eg. build a small video game - the problem is ``I am bored''). We will discuss and develop a project rubric as a class.
+%\begin{itemize}\itemsep0em
+%\item[P1] A level 1 project will meet all of the following requirements
+%\begin{itemize} [leftmargin=0pt]\itemsep0em
+%\item[-] Clearly define the problem being solved; explain it's importance and any background.
+%\item[-] Accepts at least one user input.
+%\item[-] Prints or Saves an output (the solution) that includes either a graphical or tabular component.
+%\item[-] Contains appropriate commenting and uses good Python Style (as defined in class).
+%\item[-] Completes a non-trivial calculation (using loops and/or conditionals).
+%\item[-] Is unique and related to an area of your interest
+%\item[**] A level 1 project should be doable in the last week of classes. It should take about 10 hours to complete. (10 points)
+%\end{itemize}
+%\item[P2 ] A level 2 project will meet all of the level 1 requirements plus
+%\begin{itemize}[leftmargin=0pt]\itemsep0em
+%\item[-] Contains more advanced user interactions - accepts multiple inputs or imports multiple files as appropriate.
+%\item[-] Contains saves a report of the final data in both tabular and graphical form as appropriate.
+%\item[-] Uses more advanced looping and conditional statements.
+%\item[-] Uses functions and modules to organize the code.
+%\item[**] A level 2 project should be doable in the last two weeks of class. It should take about 20 hours to complete. (15 points)
+%\end{itemize}
+%\item[P3] A level 3 project will meet all of the level 2 requirements plus
+%\begin{itemize}[leftmargin=0pt]\itemsep0em
+%\item[-] Programmer meets with Joanna at least once to brainstorm.
+%\item[-] Uses classes to define data types used in the program.
+%\item[-] Does one of: Advanced data or graphical processing or advanced user interaction GUI or completes advanced testing and algorithm analysis.
+%\item[-] Learns something that was not directly covered in class.
+%\item[**] A level 3 project must be started well before the end of the semester. It should take 30+ hours to complete. (20 points)
+%\end{itemize}
+%\end{itemize}
+
+You will submit an initial project proposal on March 9th - this will be a short statement about what level you are planning on for your final project and an area of interest. It's okay if your ideas change as we cover more content. You will submit a final project proposal on March 23rd - this will outline the entire scope of your project. You should also submit your current code or at least some psuedo code with this proposal. If revisions are needed to your project plans you will resubmit a final project proposal on April 6th. You must submit a final project and final project proposal to pass the class.
+
+\end{itemize}
+
+\end{multicols}
+
+
+
+{\AAA{\large{Grading Criteria}}}\\
+
+\vspace{-12pt}
+To pass this class earning a grade of 2.0 you must meet the basic course learning objectives. Grades are earned by passing thresholds in each category of the class. See the table:
+%\begin{itemize}\itemsep0em
+%\item completing 16 out of 22 lecture practice problems
+%\item 8 out of 11 programming assignments
+%\item earning 20 points over the two exams
+%\item submitting a project proposal
+%\item earning 10 points on the final project
+%\item missing 8 or fewer classes
+%\end{itemize}
+%To earn a 2.3 or higher you must do superior work. 
+
+%This can be shown by passing 8 out of the 11 programming assignments, submitting 16 out of the 23 practice problem sets, earning at least 10 points on each of the two exams, and successfully completing a Level 1 project. Students have the opportunity to show advanced understanding or mastery of the course concepts by completing more advanced projects, passing all programming assignments, and earning 15 points on both exams. See the table below for how to earn each grade. You must check each box in the row to earn the grade listed. For example, you cannot earn a 4.0 in the class if you miss more than 2 classes.
+
+
+
+\vspace{2em}
+
+{\large{
+\begin{tabular}{|m{6em}|m{6em}|m{6em}|m{6.5em}|m{12em}|m{6em}|m{6em}|}
+\hline
+Grade & 	Practice Problems & 	Programming Assignments  & 	Exams (sum of points)  & 	Attendance	& 			Final Project & 	Total Points\\ \hline
+4.0 & 		22 & 					22  & 						35   &  		missed 2 or less = 10  & 			18	 & 				107 			\\ \hline
+3.7 & 		22 & 					20  & 						33   &  		missed 2 or less = 10  & 			16	 & 				101 			\\ \hline
+3.3 & 		20 & 					20  & 						33   &  		missed 4 or less  = 8  & 			14	 & 				95 				\\ \hline
+3.0 & 		20 & 					18  & 						30   &  		missed 4 or less = 8   & 			14	 & 				90 				\\ \hline
+2.7 & 		20 & 					18  & 						30   &  		missed 6 or less = 4   & 			14	 & 				86 				\\ \hline
+2.3 & 		18 & 					16  & 						30   &  		missed 6 or less = 4   & 			12	 & 				80 				\\ \hline
+2.0 & 		16 & 					16  & 						28   & 		missed 8 or less = 2   & 			12	 & 				74 				\\ \hline
+1.7 and below & less than 16 & 		less than 16 & 				less than 28 & 	missed more than 8 = 0 & 			less than 12 &		less than 74 \\ \hline
+\hline
+\end{tabular}
+}}
+
+
+\newpage
+
+\begin{multicols}{3}
+
+{\AAA{\large{Communication}}}\\
+\vspace{-18pt}
+
+\begin{itemize}[leftmargin=16pt]
+\itemsep0em
+\item The most reliable way to reach me is by email. Please note that my normal working hours are 9 a.m. to 5 p.m., Monday to Friday. I do not respond to emails after 5 p.m. or on weekends, except in an emergency.
+
+
+\item You can make appointments with me via email.  Appointments can happen in Duke 209 or on Teams.
+
+\item It is important that you communicate throughout the semester. Let me know if there are ways I can improve your learning in the class. If you are going to miss class or need an extension on the homework, the earlier you tell me the better!
+\end{itemize}
+
+
+
+{\AAA{\large{Health Protocols}}}
+\vspace{-8pt}
+
+\begin{itemize}[leftmargin=10pt]
+\itemsep0em
+\item  In an effort to keep the classroom community safe and healthy, please follow the guidelines outlined here:
+\begin{itemize}[leftmargin=10pt]
+\itemsep0em
+  \item Wearing a mask is voluntary.
+  \item Do not come to class if you feel ill or have been exposed to someone who is ill.
+     \end{itemize}
+
+\item In any case of the above, e-mail me directly to reconcile any class work and/or attendance issues. Please contact me if you have any concerns as to your health needs and goals for the semester.
+
+\end{itemize}
+
+ 
+{\AAA{\large{Academic Honesty}}}\\
+\vspace{-12pt}
+
+The University of Redlands enforces strict standards as regards academic honesty, and students may be dismissed for breaches of these standards. 
+
+In light of this, please note that:
+\begin{itemize}[leftmargin=10pt]
+\itemsep0em
+  \item intentional plagiarism—i.e. piecemeal or wholesale appropriation of text from one or more printed or internet source—will result in a fail grade for the course.
+  \item plagiarism by default—i.e. uncredited adoption of ideas from source texts due to carelessness in citation—will result in a fail grade for the project.
+\end{itemize}
+
+{\bf{Artificial Intelligence:} There is no tolerance for the use of generative artificial intelligence in place of individual work and thinking in this course. All work is to be considered a student’s own. Any violation of that will result in a failing grade for the work.}\\
+
+If you are still in any doubt about what constitutes plagiarism, please ask me before you hand in your work!\\
+
+ 
+{\AAA{\large{Office of Equity and Title IX}}}\\
+\vspace{-12pt}
+
+In order to provide a safe and equitable learning environment for all students, faculty, and staff, discrimination, harassment, retaliation, sexual misconduct, and sexual harassment (including sexual assault, dating or domestic violence, and stalking) are not tolerated at the University of Redlands. The University prohibits unlawful discrimination or harassment (as defined in \href{https://sites.redlands.edu/titleixandequity/policy/}{the Policy Prohibiting Discrimination, Harassment, Sexual Misconduct, and Retaliation}) on the basis of age, color, race, ethnicity, national origin, ancestry, sex, marital status, pregnancy, status as a complaining party of domestic violence, sexual orientation, gender, gender identity or expression, physical or mental disability, genetic information, religion/creed, citizenship status (except to comply with legal requirements for employment), military/veteran status, or any other characteristic protected by law. If you or someone you know has experienced or experiences any of these behaviors, know that you are not alone. You can contact the Office of Equity and Title IX for reporting options, supportive measures, and resources to support you. \\
+ 
+Many faculty and staff at the University of Redlands are considered “Responsible Employees,” which means that if you tell me about a situation involving any of the above, I must report the matter to the Office of Equity and Title IX. Although I make that report, you are in control of how you would like to proceed, including whether or not you wish to pursue a formal complaint. Our goal is to make sure you are aware of the range of reporting options available to you and have access to the support and resources you need. \\
+ 
+To report an incident directly, you can: 
+\begin{itemize}[leftmargin=10pt]
+\itemsep0em
+\item Contact the Interim Director of Equity \& Title IX, Christopher Jones, at 909-748-8289 or         
+titleix@redlands.edu
+\item Report online at: \\  \href{https://sites.redlands.edu/titleixandequity/}{www.redlands.edu/titleixandequity}
+ \end{itemize}
+
+You can also report to local law enforcement at 909-798-7681, ext. 1. If you are ever in immediate danger, please call 911 or email/text 911@redlandspolice.org if you cannot call. 
+To reach Public Safety on campus, call 909-748-8888 or use the\\ \href{https://www.youtube.com/watch?v=5kAbHlJ6hYg}{Rave Gaudian App}\\
+ 
+If you wish to speak to someone confidentially (meaning not connecting with the Office of Equity and Title IX Office), you can contact the following resources: 
+\begin{itemize}[leftmargin=10pt]
+\itemsep0em
+\item Campus:  
+\begin{itemize}          [leftmargin=10pt]
+\itemsep0em
+\item  \href{https://www.redlands.edu/student-life/health-and-psychological-services/counseling-center/}{Counseling Center}: 909-748-8108 or 24-Hour Crisis Line: 909-748-8960
+\item \href{https://app.timelycare.com/auth/login}{TimelyCare}, 24/7 emotional support; 12 free telehealth counseling sessions 
+\end{itemize}
+\item Community:      
+\begin{itemize}[leftmargin=10pt]
+\itemsep0em
+\item \href{https://www.partnersagainstviolence.org/sexual-assault-survivor-services}{Partners Against Violence}, 24-hour sexual assault crisis line: 909-885-8884 
+\item \href{https://www.optionhouseinc.com/home}{Option House}, 24-hour dating/domestic violence crisis line: 909-381-3471 Online:    https://www.rainn.org/ (sexual assault); https://www.loveisrespect.org/
+ \end{itemize}
+\end{itemize}
+
+You can also report to local law enforcement at (909) 798-7681, ext. 1. If you are ever in immediate danger, please call 911 or email/text 911@redlandspolice.org if you cannot call.\\
+
+If you wish to speak to someone confidentially (meaning not connecting with the Office of Equity and Title IX Office), you can contact the following resources:
+\begin{itemize}[leftmargin=10pt]
+\itemsep0em
+  \item Campus: Counseling Service: 909-748-8108 or 24-Hour Crisis Line: 909-748-8960 or Chaplain’s Office: 909-748-8368
+  \item Community: Partners Against Violence, 24-hour sexual assault crisis line: 909-885-8884
+  \item Option House. 24-hour dating/domestic violence crisis line: 909-381-3471
+  \item Online chat: https://www.loveisrespect.org/
+  \end{itemize}
+
+ For more information, visit \\  \href{https://sites.redlands.edu/titleixandequity/}{www.redlands.edu/titleixandequity}\\
+ 
+ 
+{\AAA{\large{Accommodations}}}\\
+\vspace{-12pt}
+
+If you are a student with a disability requesting reasonable academic accommodations in this course, please contact Academic Support and Accessibility (ASA). ASA is located in the Student Success Center on the ground floor of the Armacost Library. You can reach the office at 909-748-8069 or asa@redlands.edu. All requests for reasonable accommodations require registration with ASA in advance of need. Faculty, students, and ASA will work together regarding classroom accommodations. You are encouraged to discuss approved accommodations with your faculty. More information is available on the \href{https://www.redlands.edu/study/schools-and-centers/college-of-arts-and-sciences/asds/accessibility/requesting-accommodations-incoming-new--transfer-students/}{ASA webpage}. \\
+
+If there are ways that simple changes to the class could improve your learning please feel free to reach out to me directly. \\
+ 
+{\AAA{\large{Counseling Center}}}\\
+\vspace{-12pt}
+
+The Counseling Center provides free and confidential mental health services, including short-term individual therapy, group therapy, single-session therapy, consultations, and urgent appointments to all students with in-person or virtual options. Our Counseling Center is committed to inclusivity and to providing a supportive space for everyone.  Please call 909-748-8108 to schedule an appointment or email counseling\_center@redlands.edu. If a student is in crisis, please call 909-748-8960 for the 24/7 mental health crisis line.  For more information on our resources, \href{https://www.redlands.edu/student-life/health-and-psychological-services/counseling-center/}{go here}.  Another option for individual therapy for all students is \href{https://www.redlands.edu/student-life/health-and-psychological-services/counseling-center/referrals--resources/timely-care/}{TimelyCare}, which provides virtual therapy immediately (Talk Now) or up to 12 scheduled virtual therapy sessions per year.  Students can choose their therapist from a list of providers for the scheduled therapy option.\\
+ 
+{\AAA{\large{Conflict Resolution Center}}}\\
+\vspace{-12pt}
+
+Experiencing a conflict?  Whether it’s with a friend, roommate, another member of a student organization, or faculty or staff member, conflicts happen. Learning to navigate conflicts is important to success in virtually any field, and a vital step in being a part of a community and having healthy, meaningful relationships with others. See https://sites.redlands.edu/conflict-resolution-center/student-resources/ for more information.\\
+ 
+{\AAA{\large{The Care Team}}}\\
+\vspace{-12pt}
+
+The University \href{https://www.redlands.edu/student-affairs/the-office-of-community-standards-and-wellbeing/care-team/}{CARE Team} exists to help provide support and resources to students that are overwhelmed, experiencing significant distress, or possibly present some risk to themselves or others. As a faculty member, I may reach out to students about whom I am concerned to talk individually, and/or refer them to the CARE Team.  If you have concerns about a fellow student, consider sharing your concern with the CARE Team via their \href{https://cm.maxient.com/reportingform.php?UnivofRedlands&layout_id=3}{online form}.  This is part of who we are as a caring, proactive community where we all look out for one another.  Additionally, if you feel that you or someone else needs immediate mental health support, the University has a 24/7 mental health crisis line at 909-748-8960, and the Timely Care app, which offers on-demand emotional care. Both services connect to a live, licensed counselor.\\
+ 
+
+{\AAA{\large{Aditional Resources}}}\\
+\vspace{-12pt}
+
+If you are in need of additional resources, please refer to the available programs below.\\
+ 
+{\AAA{\large{Book Lending Program}}}\\
+\vspace{-12pt}
+
+The Book Lending Program is an initiative to ensure the academic success of First-Generation students (students who are the first to go to college in their families who meet a particular estimated family contribution [EFC] level). Funded through alumni donations, this program provides books and other classroom materials, when needed, for First-Generation students who could not otherwise afford to purchase them. Books are returned at the end of the course, to be used by other First-Generation students the next semester. The program works alongside the Library and faculty members to ensure the availability of books and classroom materials. For more information, click the link above or contact blp@redlands.edu.\\
+ 
+{\AAA{\large{Emergency Student Loans}}}\\
+\vspace{-12pt}
+
+Student Financial Services (SFS) administers a short-term, no-interest loan fund to assist students experiencing an emergency or cash-flow problem. Except in unusual circumstances, these loans do not exceed \$200 and are billed to the student’s account. Evidence of repayment ability is a prerequisite for all short-term loans made to students. Students are not eligible for more than one emergency student loan per term. Contact: SFS@redlands.edu or x8047\\
+ 
+ 
+{\AAA{\large{Student Lounges}}}\\
+\vspace{-12pt}
+
+Lounges for all students to sit, work, and eat can be found \href{https://campusmap.redlands.edu/?id=1111#!ce/63726?ct/67533,24800,67534,67535?m/639334?s/}{here} on the University website.\\
+ 
+
+{\AAA{\large{Student Affairs Discretionary Fund}}}\\
+\vspace{-12pt}
+
+These endowed funds in Student Affairs can be used to support student success and remove impediments that otherwise may cause the student to stop or leave school. To utilize this fund, divisional leadership should be made aware of the student in dire need of financial support. This support can be anything from personal expenses, such as utility bills, gas money, emergency trips home due to family tragedy, off-campus counseling, and other medical costs, and occasionally mental health assessment expenses. Students receive grants based on their financial need. Contact: student\_affairs@redlands.edu.\\
+
+ 
+{\AAA{\large{Student Food Support Pantry}}}\\
+\vspace{-12pt}
+
+The Student Food Support Pantry is a resource available to all established full and part-time University of Redlands students facing food insecurities. The Pantry is located on the north side of North Hall. This space is an open, no-questions-asked space with dried and canned goods, and non-perishable items, as well as seasonal fresh produce from our sustainable farm and limited refrigerated goods. Food for this distribution is provided in partnership with Feeding America Riverside and San Bernardino. It is also funded through private donations, ASUR, and the Office of Community Service Learning. For more information, please contact SURF@redlands.edu.\\
+
+
+
+
+
+\end{multicols}
+\vfill
+
+{\BB{{\large{Course Schedule}}}}\\
+
+\vspace{-12pt}
+\textit{Schedule is subject to change as we progress through the semester. You will be notified of any changes in class.}
+
+
+\includepdf[pages={1-},offset=20 0]{SchedulePython2026.pdf}
+
+
+\end{document}

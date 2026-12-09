@@ -1,0 +1,21 @@
+# LaTeX extra files
+*.aux
+*.log
+*.out
+*.synctex.gz
+*.toc
+*.fls
+*.fdb_latexmk
+# Jupyter and Python
+.ipynb_checkpoints/
+__pycache__/
+Untitled*.ipynb
+# Editors and OS
+.idea/
+.vscode/
+.DS_Store
+*.bak
+# Never in this repo
+*olution*
+*soln*
+*SOLN*

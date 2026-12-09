@@ -1,0 +1,97 @@
+%!TEX TS-program = xelatex
+%!TEX encoding = UTF-8 Unicode
+\documentclass[9pt]{article}
+\usepackage[margin=0.75in]{geometry}             
+\geometry{letterpaper} 
+\usepackage{hyperref}
+
+
+%PACKAGES             
+\usepackage{graphicx,pifont, tabularx, multirow, amssymb,fontspec,xltxtra, xunicode, array, color, url, framed, fancyhdr, multicol, enumitem, amsmath,latexsym, hhline}
+\usepackage[table]{xcolor}
+
+%SHADED BOX RULES
+\renewenvironment{shaded}{%
+  \def\FrameCommand{\fboxsep=\FrameSep \colorbox{shadecolor}}%
+  \MakeFramed{\advance\hsize-\width \FrameRestore\FrameRestore}}%
+ {\endMakeFramed}
+\definecolor{shadecolor}{gray}{0.85}
+
+%FONT RULES
+\defaultfontfeatures{Mapping=tex-text}
+\setromanfont[Mapping=tex-text]{Gentium Book Basic} %Minion Pro
+\setsansfont[Scale=MatchLowercase,Mapping=tex-text]{Gentium Book Basic} %Raleway
+\setmonofont[Scale=MatchLowercase]{Gentium Book Basic}
+
+%FONT PREFIXES
+\newfontfamily{\AAA}{MathJax_Typewriter} %Lulo One Bold %Lato Black
+\newfontfamily{\BB}{MathJax_Typewriter}%Lulo Three Bold %Impact
+\newfontfamily{\CC}{MathJax_Typewriter} %Lulo One
+%\pagestyle{plain}
+
+%PARAGRAPH AND PAGE RULES
+\setlength\parindent{0pt}
+\pagestyle{fancy}
+\setlength{\columnsep}{1.75em}
+
+\newcolumntype{L}[1]{>{\raggedright\let\newline\\\arraybackslash\hspace{0pt}}m{#1}}
+
+%HEADER AND FOOTER RULES
+\lfoot{\AAA{Introduction to Programming in Python}} %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\cfoot{\AAA{University of Redlands}} %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\rfoot{\AAA{\thepage}}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0.5pt}
+\renewcommand{\footnoterule}{}
+
+%COLOR RULES
+\definecolor{light-gray}{gray}{0.95}
+
+% MATH RULES
+\usepackage{bigints,amsmath}
+
+\begin{document}
+%\thispagestyle{empty}
+
+{\centerline
+\noindent{\CC{\textsc{\Large{}}}}\
+\vspace{6pt}
+
+{\AAA{\LARGE{Python - Homework Practice Day 1}}}\\ %%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+}
+
+
+\vspace{-12pt}
+\hrulefill
+
+{\AAA{\textsc{\small{Professor}}}:}\
+
+%CHANGE
+{Dr. Joanna Bieri}\
+
+%CHANGE
+{joanna\_bieri@redlands.edu}
+
+\hrulefill
+
+{\bf{Directions:}} Create python code that prints ``Hello World''
+
+\hrulefill
+
+What should I do between this class and Day 2 ?
+\begin{itemize}
+\item Make sure you have python running on your computer. Come to lab if you need help
+\item Submit your working ``HelloWorld'' code as Practice 1. You can submit a shared link to your google colab in the comments OR submit a .ipynb file as an upload on canvas
+\item Watch the videos for the next class
+\item Try all the problems from Practice 2
+\item Submit your Practice 2 problems by the beginning of class. You can submit a shared link to your google colab in the comments OR submit a .ipynb file as an upload on canvas.
+\item Come to class with questions.
+
+\end{itemize}
+
+
+
+
+
+\end{document}

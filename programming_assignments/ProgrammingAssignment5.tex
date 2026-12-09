@@ -1,0 +1,115 @@
+%!TEX TS-program = xelatex
+%!TEX encoding = UTF-8 Unicode
+\documentclass[9pt]{article}
+\usepackage[margin=0.75in]{geometry}             
+\geometry{letterpaper} 
+\usepackage{hyperref}
+
+
+%PACKAGES             
+\usepackage{graphicx,pifont, tabularx, multirow, amssymb,fontspec,xltxtra, xunicode, array, color, url, framed, fancyhdr, multicol, enumitem, amsmath,latexsym, hhline}
+\usepackage[table]{xcolor}
+
+%SHADED BOX RULES
+\renewenvironment{shaded}{%
+  \def\FrameCommand{\fboxsep=\FrameSep \colorbox{shadecolor}}%
+  \MakeFramed{\advance\hsize-\width \FrameRestore\FrameRestore}}%
+ {\endMakeFramed}
+\definecolor{shadecolor}{gray}{0.85}
+
+%FONT RULES
+\defaultfontfeatures{Mapping=tex-text}
+\setromanfont[Mapping=tex-text]{Gentium Book Basic} %Minion Pro
+\setsansfont[Scale=MatchLowercase,Mapping=tex-text]{Gentium Book Basic} %Raleway
+\setmonofont[Scale=MatchLowercase]{Gentium Book Basic}
+
+%FONT PREFIXES
+\newfontfamily{\AAA}{MathJax_Typewriter} %Lulo One Bold %Lato Black
+\newfontfamily{\BB}{MathJax_Typewriter}%Lulo Three Bold %Impact
+\newfontfamily{\CC}{MathJax_Typewriter} %Lulo One
+%\pagestyle{plain}
+
+%PARAGRAPH AND PAGE RULES
+\setlength\parindent{0pt}
+\pagestyle{fancy}
+\setlength{\columnsep}{1.75em}
+
+\newcolumntype{L}[1]{>{\raggedright\let\newline\\\arraybackslash\hspace{0pt}}m{#1}}
+
+%HEADER AND FOOTER RULES
+\lfoot{\AAA{Introduction to Programming in Python}} %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\cfoot{\AAA{University of Redlands}} %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\rfoot{\AAA{\thepage}}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0.5pt}
+\renewcommand{\footnoterule}{}
+
+%COLOR RULES
+\definecolor{light-gray}{gray}{0.95}
+
+% MATH RULES
+\usepackage{bigints,amsmath}
+
+\begin{document}
+%\thispagestyle{empty}
+
+{\centerline
+\noindent{\CC{\textsc{\Large{}}}}\
+\vspace{6pt}
+
+{\AAA{\LARGE{Python - Programming Assignment 5 }}}\\ %%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+}
+
+
+\vspace{-12pt}
+\hrulefill
+
+{\AAA{\textsc{\small{Professor}}}:}\
+
+%CHANGE
+{Dr. Joanna Bieri}\
+
+%CHANGE
+{joanna\_bieri@redlands.edu}
+
+\hrulefill
+
+{\bf{Directions:}} You will build a trivia game that read in a file of questions!
+
+\hrulefill
+
+Specifications:
+\begin{itemize}
+\item Your code should read in the file AnimalTrivia.txt line by line.
+\begin{itemize}
+\item if the line has the text \#Q then save it as a question
+\item if the line has the text  \^{} then save it as a correct answer
+\item all four lines after those should be saved as the answers.
+\item NOTE: You can use a dictionary or a set of three lists, your choice.
+\end{itemize}
+\item Give a prompt that asks the user if they want to practice trivia
+\item If they say yes then
+\begin{itemize}
+\item Give them a question (random or in order, your choice)
+\item Show them the multiple choice answers
+\item Let them input their answer
+\item Check if they got it correct
+\item Tell them the result and then ask if they want to try again.
+\end{itemize}
+\item Your code should keep track of the number of correct and incorrect answers
+\item Once the player is done you should save the number of correct and incorrect answers to a file (adding to the end).
+\item Your code should be a .py file
+\item Your code should run without errors
+\item Your code should use good python style - cleaned up, commented, etc.
+\item Your code should be submitted on time.
+\end{itemize}
+
+
+\hrulefill
+
+
+{\bf{ADVANCED}} - Go to the site: \href{https://github.com/uberspot/OpenTriviaQA/tree/master/categories}{https://github.com/uberspot/OpenTriviaQA/tree/master/categories} where you will find lots of lists of open trivia questions. Build a trivia practice game that lets the user choose from a few categories and then provides a random question from the list of questions. Any question that the user gets wrong should be saved in a file just for questions that need more practice.
+
+
+\end{document}

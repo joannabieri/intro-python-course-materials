@@ -1,0 +1,146 @@
+%!TEX TS-program = xelatex
+%!TEX encoding = UTF-8 Unicode
+\documentclass[9pt]{article}
+\usepackage[margin=0.75in]{geometry}             
+\geometry{letterpaper} 
+\usepackage{hyperref}
+
+
+%PACKAGES             
+\usepackage{graphicx,pifont, tabularx, multirow, amssymb,fontspec,xltxtra, xunicode, array, color, url, framed, fancyhdr, multicol, enumitem, amsmath,latexsym, hhline}
+\usepackage[table]{xcolor}
+
+%SHADED BOX RULES
+\renewenvironment{shaded}{%
+  \def\FrameCommand{\fboxsep=\FrameSep \colorbox{shadecolor}}%
+  \MakeFramed{\advance\hsize-\width \FrameRestore\FrameRestore}}%
+ {\endMakeFramed}
+\definecolor{shadecolor}{gray}{0.85}
+
+%FONT RULES
+\defaultfontfeatures{Mapping=tex-text}
+\setromanfont[Mapping=tex-text]{Gentium Book Basic} %Minion Pro
+\setsansfont[Scale=MatchLowercase,Mapping=tex-text]{Gentium Book Basic} %Raleway
+\setmonofont[Scale=MatchLowercase]{Gentium Book Basic}
+
+%FONT PREFIXES
+\newfontfamily{\AAA}{MathJax_Typewriter} %Lulo One Bold %Lato Black
+\newfontfamily{\BB}{MathJax_Typewriter}%Lulo Three Bold %Impact
+\newfontfamily{\CC}{MathJax_Typewriter} %Lulo One
+%\pagestyle{plain}
+
+%PARAGRAPH AND PAGE RULES
+\setlength\parindent{0pt}
+\pagestyle{fancy}
+\setlength{\columnsep}{1.75em}
+
+\newcolumntype{L}[1]{>{\raggedright\let\newline\\\arraybackslash\hspace{0pt}}m{#1}}
+
+%HEADER AND FOOTER RULES
+\lfoot{\AAA{Introduction to Programming in Python}} %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\cfoot{\AAA{University of Redlands}} %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\rfoot{\AAA{\thepage}}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0.5pt}
+\renewcommand{\footnoterule}{}
+
+%COLOR RULES
+\definecolor{light-gray}{gray}{0.95}
+
+% MATH RULES
+\usepackage{bigints,amsmath}
+
+\begin{document}
+%\thispagestyle{empty}
+
+{\centerline
+\noindent{\CC{\textsc{\Large{}}}}\
+\vspace{6pt}
+
+{\AAA{\LARGE{Final Project }}}\\ %%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+}
+
+
+\vspace{-12pt}
+\hrulefill
+
+{\AAA{\textsc{\small{Professor}}}:}\
+
+%CHANGE
+{Dr. Joanna Bieri}\
+
+%CHANGE
+{joanna\_bieri@redlands.edu}
+
+\hrulefill
+
+\vspace{1cm}
+
+{{\Large What should be submitted?}}
+
+\begin{itemize}
+\item{[]} A one page document that contains a executive summary of your project:
+\begin{itemize}
+\item A paragraph and what the code does and/or what problem the code is solving.
+\item A description of the capabilities of the code: successes and limitations
+\item Documentation for how to run your code.  
+\end{itemize}
+\item{[]} Your code - you can submit either a .py file or a .ipynb notebook. Either is fine depending on what type of project you do. Triple check that whatever you submit works.
+\begin{itemize}
+\item The code should be properly styled: inputs at top, functions and classes next, then the main code. If you are doing a data based project in Colab, this might look a little different, but you should still have inputs and data imports at the very top followed by code that is run in order.
+\item The code should be appropriately commented: each function/class should have a comment about what it does if you are producing graphs or tables you should also include markdown or print information about what the user is looking at.
+\item The code should use proper referencing - if you used code from an online resource or resources you should say so AT THE TOP OF THE CODE and give credit to where you found the code - a link to the site.
+\end{itemize}
+\item{[]} A very brief self reflection.
+\begin{itemize}
+\item How do you feel this semester of programming went for you?
+\item What were some of your successes?
+\item What were some of your challenges?
+\end{itemize}
+\end{itemize}
+
+\hrulefill
+
+\newpage
+
+\hrulefill
+
+Final Project Info: 
+
+Your project will solve a problem from an area of your own interest. This could be code that might help you on homework assignments, code that analyzes some data, or even code that helps you with something from your life. You are welcome to be creative (eg. build a small video game - the problem is ``I am bored''). Projects can be completed at a variety of levels:
+\begin{itemize}\itemsep0em
+\item[P1] A level 1 project will meet all of the following requirements
+\begin{itemize} [leftmargin=0pt]\itemsep0em
+\item[-] Clearly define the problem being solved; explain it's importance and any background.
+\item[-] Accepts at least one user input.
+\item[-] Prints or Saves an output (the solution) that includes either a graphical or tabular component.
+\item[-] Contains appropriate commenting and uses good Python Style (as defined in class).
+\item[-] Completes a non-trivial calculation (using loops and/or conditionals).
+\item[-] Is unique and related to an area of your interest
+\item[**] A level 1 project should be doable in the last week of classes. It should take about 10 hours to complete. (10 points)
+\end{itemize}
+\item[P2 ] A level 2 project will meet all of the level 1 requirements plus
+\begin{itemize}[leftmargin=0pt]\itemsep0em
+\item[-] Contains more advanced user interactions - accepts multiple inputs or imports multiple files as appropriate.
+\item[-] Contains saves a report of the final data in both tabular and graphical form as appropriate.
+\item[-] Uses more advanced looping and conditional statements.
+\item[-] Uses functions and modules to organize the code.
+\item[**] A level 2 project should be doable in the last two weeks of class. It should take about 20 hours to complete. (15 points)
+\end{itemize}
+\item[P3] A level 3 project will meet all of the level 2 requirements plus
+\begin{itemize}[leftmargin=0pt]\itemsep0em
+\item[-] Programmer meets with Joanna at least once to brainstorm.
+\item[-] Uses classes to define data types used in the program.
+\item[-] Does one of: Advanced data or graphical processing or advanced user interaction GUI or completes advanced testing and algorithm analysis.
+\item[-] Learns something that was not directly covered in class.
+\item[**] A level 3 project must be started well before the end of the semester. It should take 30+ hours to complete. (20 points)
+\end{itemize}
+\end{itemize}
+
+
+
+
+\hrulefill
+
+\end{document}

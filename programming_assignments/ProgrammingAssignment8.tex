@@ -1,0 +1,119 @@
+%!TEX TS-program = xelatex
+%!TEX encoding = UTF-8 Unicode
+\documentclass[9pt]{article}
+\usepackage[margin=0.75in]{geometry}             
+\geometry{letterpaper} 
+\usepackage{hyperref}
+
+
+%PACKAGES             
+\usepackage{graphicx,pifont, tabularx, multirow, amssymb,fontspec,xltxtra, xunicode, array, color, url, framed, fancyhdr, multicol, enumitem, amsmath,latexsym, hhline}
+\usepackage[table]{xcolor}
+
+%SHADED BOX RULES
+\renewenvironment{shaded}{%
+  \def\FrameCommand{\fboxsep=\FrameSep \colorbox{shadecolor}}%
+  \MakeFramed{\advance\hsize-\width \FrameRestore\FrameRestore}}%
+ {\endMakeFramed}
+\definecolor{shadecolor}{gray}{0.85}
+
+%FONT RULES
+\defaultfontfeatures{Mapping=tex-text}
+\setromanfont[Mapping=tex-text]{Gentium Book Basic} %Minion Pro
+\setsansfont[Scale=MatchLowercase,Mapping=tex-text]{Gentium Book Basic} %Raleway
+\setmonofont[Scale=MatchLowercase]{Gentium Book Basic}
+
+%FONT PREFIXES
+\newfontfamily{\AAA}{MathJax_Typewriter} %Lulo One Bold %Lato Black
+\newfontfamily{\BB}{MathJax_Typewriter}%Lulo Three Bold %Impact
+\newfontfamily{\CC}{MathJax_Typewriter} %Lulo One
+%\pagestyle{plain}
+
+%PARAGRAPH AND PAGE RULES
+\setlength\parindent{0pt}
+\pagestyle{fancy}
+\setlength{\columnsep}{1.75em}
+
+\newcolumntype{L}[1]{>{\raggedright\let\newline\\\arraybackslash\hspace{0pt}}m{#1}}
+
+%HEADER AND FOOTER RULES
+\lfoot{\AAA{Introduction to Programming in Python}} %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\cfoot{\AAA{University of Redlands}} %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\rfoot{\AAA{\thepage}}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0.5pt}
+\renewcommand{\footnoterule}{}
+
+%COLOR RULES
+\definecolor{light-gray}{gray}{0.95}
+
+% MATH RULES
+\usepackage{bigints,amsmath}
+
+\begin{document}
+%\thispagestyle{empty}
+
+{\centerline
+\noindent{\CC{\textsc{\Large{}}}}\
+\vspace{6pt}
+
+{\AAA{\LARGE{Python - Programming Assignment 8 }}}\\ %%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+}
+
+
+\vspace{-12pt}
+\hrulefill
+
+{\AAA{\textsc{\small{Professor}}}:}\
+
+%CHANGE
+{Dr. Joanna Bieri}\
+
+%CHANGE
+{joanna\_bieri@redlands.edu}
+
+\hrulefill
+
+{\bf{Directions:}} Write code that will keep track of your Bucket list!.
+
+\hrulefill
+
+What is a bucket list - it is a list of things that you definitely want to do before you die (kick the bucket).\\
+
+These should be dreams, big or small, that are really exciting or important to you. As you go through life often your bucket list will change or grow.
+
+\hrulefill
+
+Specifications:
+
+{\bf{Your code should contain the following and be properly styled:}}
+\begin{itemize}
+
+\item A function that adds an item to the bucket list (saved in a text file:  bucket.txt)
+\item A function that removes an item from an existing bucket list (reading in from a text file:  bucket.txt)
+\begin{itemize}
+\item You should first read in all the contents of the text file to a list and search for the string the user wants to remove.
+\item If you find the string remove it.
+\item Otherwise tell the user the string was not found in the list.
+\end{itemize}
+\item A function that prints the bucket list (reading from a text file: bucket.txt)
+\item Main Code
+\begin{itemize}
+\item Check to see if the file bucket.txt exists - if not create it. There are lots of ways to do this. You could use Try-Except and try to read in the file but if you get an error instead write a blank string to the file.
+\item Use a while loop to let the user take multiple actions until they are ready to ``quit''
+\item As the user what they want to do:
+\begin{enumerate}
+\item add - user inputs a string to add
+\item remove - remove user inputs a string to remove - code should check if the string is in the list
+\item show - prints the list
+\item quit - quits the program
+\end{enumerate}
+\item Do the operation the user specifies and let the user continue until they choose quit.
+\end{itemize}
+\end{itemize}
+
+\hrulefill
+
+
+\end{document}
